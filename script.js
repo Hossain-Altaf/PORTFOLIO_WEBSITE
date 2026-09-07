@@ -1,160 +1,90 @@
+const themeToggle = document.getElementById('theme-toggle');
+const savedTheme = localStorage.getItem('portfolio-theme');
 
-window.addEventListener("scroll", () => {
-  const sections = document.querySelectorAll("section");
-  const navLinks = document.querySelectorAll("nav a");
+if (savedTheme === 'dark') {
+  document.body.classList.add('dark-mode');
+}
 
-  let current = "";
+function updateThemeButton() {
+  const isDark = document.body.classList.contains('dark-mode');
+  themeToggle.innerHTML = `<i class="fas fa-${isDark ? 'sun' : 'moon'}"></i>`;
+  themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+}
+
+if (themeToggle) {
+  updateThemeButton();
+  themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+    localStorage.setItem('portfolio-theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+    updateThemeButton();
+  });
+}
+
+document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+  anchor.addEventListener('click', (event) => {
+    const target = document.querySelector(anchor.getAttribute('href'));
+    if (!target) return;
+    event.preventDefault();
+    target.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+const sections = document.querySelectorAll('main section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
   sections.forEach((section) => {
-    const sectionTop = section.offsetTop;
-    if (pageYOffset >= sectionTop - 60) {
-      current = section.getAttribute("id");
-    }
+    if (window.scrollY >= section.offsetTop - 120) current = section.id;
   });
+  navLinks.forEach((link) => link.classList.toggle('active', link.getAttribute('href') === `#${current}`));
+}, { passive: true });
 
-  navLinks.forEach((link) => {
-    link.classList.remove("active");
-    if (link.getAttribute("href").includes(current)) {
-      link.classList.add("active");
-    }
+const readMoreButton = document.getElementById('read-more-btn');
+const moreText = document.getElementById('more-text');
+if (readMoreButton && moreText) {
+  readMoreButton.addEventListener('click', (event) => {
+    event.preventDefault();
+    const isHidden = moreText.style.display === 'none' || !moreText.style.display;
+    moreText.style.display = isHidden ? 'block' : 'none';
+    readMoreButton.textContent = isHidden ? 'Read Less' : 'Read More';
+  });
+}
+
+['photo', 'traveling-item', 'reading-item', 'cinema-item'].forEach((triggerId) => {
+  const trigger = document.getElementById(triggerId);
+  if (!trigger) return;
+  trigger.addEventListener('click', () => {
+    const child = trigger.querySelector('ul, ol');
+    if (child) child.style.display = child.style.display === 'none' ? 'block' : 'none';
   });
 });
 
-//about sec
-  document.getElementById("read-more-btn").addEventListener("click", function (e) {
-    e.preventDefault();
-    const moreText = document.getElementById("more-text");
-    const btn = this;
-
-    if (moreText.style.display === "none") {
-      moreText.style.display = "block";
-      btn.textContent = "Read Less";
-    } else {
-      moreText.style.display = "none";
-      btn.textContent = "Read More";
-    }
-  });
-
-  //interests
-  document.getElementById('photo').addEventListener('click', function() {
-    const list = document.getElementById('photography');
-    list.style.display = list.style.display === 'none' ? 'block' : 'none';
-  });
-
-  document.getElementById('traveling-item').addEventListener('click', function() {
-    const list = document.getElementById('traveling-list');
-    list.style.display = list.style.display === 'none' ? 'block' : 'none';
-  });
-
-  document.getElementById('reading-item').addEventListener('click', function() {
-    const list = document.getElementById('reading-list');
-    list.style.display = list.style.display === 'none' ? 'block' : 'none';
-  });
-
-  document.getElementById('cinema-item').addEventListener('click', function() {
-    const list = document.getElementById('cinema-list');
-    list.style.display = list.style.display === 'none' ? 'block' : 'none';
-  });
-
-
-  //intro name
-  document.addEventListener("DOMContentLoaded", function () {
-  const span = document.querySelector(".intro-text h1 span");
-  const fullText = span.textContent; 
-  span.textContent = ""; 
-
-  let i = 0;
-  function typeWriter() {
-    if (i < fullText.length) {
-      span.textContent += fullText.charAt(i);
-      i++;
-      setTimeout(typeWriter, 30); 
-    } else {
-      span.style.borderRight = "none"; 
-    }
-  }
-
-  typeWriter();
-});
-
-document.addEventListener("DOMContentLoaded", function () {
-  const span = document.querySelector(".intro-text h2 span");
-  const fullText = span.textContent; 
-  span.textContent = ""; 
-
-  let i = 0;
-  function typeWriter() {
-    if (i < fullText.length) {
-      span.textContent += fullText.charAt(i);
-      i++;
-      setTimeout(typeWriter, 100); 
-    } else {
-      span.style.borderRight = "none"; 
-    }
-  }
-
-  typeWriter();
-});
-
-//photography
+const gallery = document.querySelector('.gallery');
 const images = document.querySelectorAll('.gallery img');
 const modal = document.getElementById('imageModal');
 const fullImage = document.getElementById('fullImage');
-const closeBtn = document.querySelector('.close');
-const prevBtn = document.querySelector('.prev');
-const nextBtn = document.querySelector('.next');
-
+const closeButton = document.querySelector('.close');
 let currentIndex = 0;
 
-
-images.forEach((img, index) => {
-  img.addEventListener('click', () => {
-    modal.style.display = 'block';
-    fullImage.src = img.src;
-    currentIndex = index;
-  });
-});
-
-
-closeBtn.addEventListener('click', () => {
-  modal.style.display = 'none';
-});
-
-
-prevBtn.addEventListener('click', (e) => {
-  e.stopPropagation(); 
-  currentIndex = (currentIndex - 1 + images.length) % images.length;
+function showImage(index) {
+  currentIndex = (index + images.length) % images.length;
   fullImage.src = images[currentIndex].src;
+  modal.style.display = 'block';
+}
+
+if (gallery && images.length && modal && fullImage) {
+  images.forEach((image, index) => image.addEventListener('click', () => showImage(index)));
+  document.querySelector('.gallery-btn.prev')?.addEventListener('click', () => gallery.scrollBy({ left: -300, behavior: 'smooth' }));
+  document.querySelector('.gallery-btn.next')?.addEventListener('click', () => gallery.scrollBy({ left: 300, behavior: 'smooth' }));
+  document.querySelector('.modal .prev')?.addEventListener('click', () => showImage(currentIndex - 1));
+  document.querySelector('.modal .next')?.addEventListener('click', () => showImage(currentIndex + 1));
+  closeButton?.addEventListener('click', () => { modal.style.display = 'none'; });
+  modal.addEventListener('click', (event) => { if (event.target === modal) modal.style.display = 'none'; });
+}
+
+document.addEventListener('keydown', (event) => {
+  if (!modal || modal.style.display !== 'block') return;
+  if (event.key === 'Escape') modal.style.display = 'none';
+  if (event.key === 'ArrowLeft') showImage(currentIndex - 1);
+  if (event.key === 'ArrowRight') showImage(currentIndex + 1);
 });
-
-
-nextBtn.addEventListener('click', (e) => {
-  e.stopPropagation();
-  currentIndex = (currentIndex + 1) % images.length;
-  fullImage.src = images[currentIndex].src;
-});
-
-
-modal.addEventListener('click', (e) => {
-  if (e.target === modal) {
-    modal.style.display = 'none';
-  }
-});
-
-
-document.addEventListener('keydown', (e) => {
-  if (modal.style.display === 'block') {
-    if (e.key === 'ArrowLeft') {
-      currentIndex = (currentIndex - 1 + images.length) % images.length;
-      fullImage.src = images[currentIndex].src;
-    }
-    if (e.key === 'ArrowRight') {
-      currentIndex = (currentIndex + 1) % images.length;
-      fullImage.src = images[currentIndex].src;
-    }
-    if (e.key === 'Escape') {
-      modal.style.display = 'none';
-    }
-  }
-});
-
-

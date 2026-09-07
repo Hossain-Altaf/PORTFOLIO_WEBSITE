@@ -10,20 +10,21 @@
 </head>
 <body>
   <header>
-    
     <nav class="navbar container">
-      <div class="logo">Altaf <span>Hossain</span></div>
-      <ul class="nav-links">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#photography">Photography</a></li>
-        <!-- <li><a href="#contact">Contact</a></li> -->
-        <li><a href="#interests">Interests</a></li>
-      </ul>
-      <a href="contact.html" class="btn contact-btn">Contact with Me</a>
+      <a class="logo" href="#home">Altaf <span>Hossain</span></a>
+      <div class="nav-actions">
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#research">Research</a></li>
+        </ul>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle dark mode">
+          <i class="fas fa-moon"></i>
+        </button>
+        <a href="contact.html" class="btn contact-btn">Contact <i class="fas fa-arrow-up-right-from-square"></i></a>
+      </div>
     </nav>
   </header>
 
@@ -31,19 +32,20 @@
     <section id="home" class="hero">
       <div class="hero-content">
         <div class="intro-text">
-          <h1><span class="highlight">Hello, It's Altaf</span></h1>
-          <h2><span class="highlight">a SWE Student & Web Developer</span></h2>
-          <p>Currently I'm studying Software Engineering @ Shahjalal University of Science and Technology(SUST). I like to do code and enjoy bulding websites and apps. I also love photograpghy and to travel new places.</p>
+          <p class="eyebrow">SOFTWARE ENGINEERING STUDENT · BUILDER · PHOTOGRAPHER</p>
+          <h1>Hey there, I’m <span class="highlight">Altaf</span></h1>
+          <h3>Undergrad software engineer building useful web and mobile experiences.</h3>
+          <p>Currently studying Software Engineering at Shahjalal University of Science and Technology (SUST). I enjoy turning thoughtful ideas into polished websites, apps, and experiments.</p>
           <div class="social-icons">
             <a href="https://github.com/Hussain-Altaf" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
-            <a href="https://www.linkedin.com/in/altaf-hossain-3abb2125b/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://www.linkedin.com/in/altaf-hossain13/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
             <a href="https://www.instagram.com/aal_taaf/" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
             <a href="https://x.com/al_taf13" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitter"></i></a>
             <a href="https://www.facebook.com/wildaltaf13" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
           </div>
           <div class="hero-buttons">
-            <a href="https://www.linkedin.com/in/altaf-hossain-3abb2125b/" class="btn">Hire-me</a>
-            <a href="contact.html" class="btn outlined">More-Links</a>
+            <a href="#projects" class="btn">Explore my work <i class="fas fa-arrow-down"></i></a>
+            <a href="contact.html" class="btn outlined">Let’s connect</a>
           </div>
         </div>
         <div class="hero-img">
@@ -52,7 +54,7 @@
       </div>
     </section>
 
-    <section id="about" class="about">
+    <section id="about" class="about section-shell">
   <div class="about-img">
     <img src="profile1.jpg" alt="About Altaf" />
   </div>
@@ -87,8 +89,7 @@
   </div>
 </section>
 
-            <!--services-->>
-    <section id="services" class="services">
+              <section id="services" class="services section-shell">
   <h2>Services</h2>
   <div class="service-cards" style="display: flex; gap: 20px; flex-wrap: wrap;">
     
@@ -120,94 +121,73 @@
 </section>
 
 
-        <!-- ...Projects... -->
-<section id="projects" class="projects">
-  <h2>Projects</h2>
-  <div class="projects-list">
+        <section id="projects" class="projects section-shell">
+          <div class="section-heading"><p class="eyebrow">SELECTED WORK</p><h2>Projects</h2><p>Things I have built, shipped, and learned from.</p></div>
+          <div class="project-layout">
+            <div class="project-column">
+              <h3 class="column-title">Featured projects</h3>
 
-    <div class="project-card">
-      <h3>
-        <i class="fas fa-laptop-code" style="color:#007acc; margin-right:8px;"></i>
-        Portfolio Website
-      </h3>
-      <p>My personal portfolio website.</p>
-      <p><a href="https://hossain-altaf.github.io/Portfolio/" target="_blank" style="text-decoration:none; color:#007acc;" class="project-link">more about this project →</a></p>
+    <article class="project-card featured-project">
+      <div class="project-title"><h3>Social Media Platform</h3><span class="project-links"><a href="https://github.com/Hossain-Altaf/Social-Medial-App" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a><a href="https://social-app-drab-ten.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Live demo"><i class="fas fa-globe"></i> Live</a></span></div>
+      <ul><li>Developed a full-stack social media platform supporting photo and short-video posts, comments, likes, and real-time messaging.</li><li>Implemented real-time communication with Socket.IO and centralized application state management with Redux Toolkit.</li><li>Deployed the frontend on Vercel and the backend on Render.</li></ul>
+      <div class="tech-stack"><span>React</span><span>Node.js</span><span>Socket.IO</span><span>MongoDB</span></div>
     </div>
 
-    <div class="project-card">
-      <h3>
-        <i class="fas fa-list-check" style="color:#4caf50; margin-right:8px;"></i>
-        To-Do List App
-      </h3>
-      <p>A simple to-do list app.</p>
-      <p><a href="https://github.com/hossain-altaf.github/todo-app" target="_blank" style="text-decoration:none; color:#4caf50;" class="project-link">more about this project →</a></p>
+    <article class="project-card featured-project">
+      <div class="project-title"><h3>Job Searching Platform</h3><span class="project-links"><a href="https://github.com/Hossain-Altaf/JobSeek-A-Job-Searching-Platform" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a><a href="https://job-seek-beta.vercel.app/" target="_blank" rel="noopener noreferrer"><i class="fas fa-globe"></i> Live</a></span></div>
+      <ul><li>Developed a job-searching platform that enables job seekers to find opportunities and employers to publish job listings.</li><li>Added a news-feed section where users can interact with each other, express feelings, react, and comment.</li><li>Implemented search and filtering to help users quickly identify relevant positions.</li></ul>
+      <div class="tech-stack"><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span></div>
     </div>
 
-    <div class="project-card">
-      <h3>
-        <i class="fas fa-gamepad" style="color:#4CAF50; margin-right:8px;"></i>
-        Snake Game
-      </h3>
-      <p>Simple snake game made by using C++ and SDL2.</p>
-      <p><a href="https://github.com/Hossain-Altaf/Project-Snake" target="_blank" style="text-decoration:none; color:#4CAF50;" class="project-link">more about this project  →</a></p>
+    <article class="project-card featured-project">
+      <div class="project-title"><h3>Cinematics — A Cinema Review Platform</h3><span class="project-links"><a href="https://github.com/Hossain-Altaf/Cinematics-MERN-stack-platform" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a><a href="https://cinematics-dusky.vercel.app/" target="_blank" rel="noopener noreferrer"><i class="fas fa-globe"></i> Live</a></span></div>
+      <ul><li>Developed a cinema review platform with account creation, movie and series browsing, reviews, discussions, search, and filtering.</li><li>Designed MongoDB data models and implemented JWT-based authentication for secure user access.</li><li>Built administrative CRUD operations and deployed the application using Vercel and Render.</li></ul>
+      <div class="tech-stack"><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>JWT</span></div>
     </div>
 
-    <div class="project-card">
-      <h3>
-        <i class="fas fa-calculator" style="color:#2196F3; margin-right:8px;"></i>
-        Calculator App
-      </h3>
-      <p>A calculator app made by using Java.</p>
-      <p><a href="https://github.com/Hossain-Altaf/JAVA_Calculator" target="_blank" style="text-decoration:none; color:#2196F3;" class="project-link">more about this project  →</a></p>
     </div>
-
-    <div class="project-card">
-      <h3>
-        <i class="fas fa-chess" style="color:#9C27B0; margin-right:8px;"></i>
-        Tic Tac Toe Game
-      </h3>
-      <p>Simple tic tac toe game made using HTML, CSS and JS.</p>
-      <p><a href="https://github.com/Hossain-Altaf/TIC-TAC-TOE" target="_blank" style="text-decoration:none; color:#9C27B0;" class="project-link">more about this project →</a></p>
+    <div class="project-column">
+      <h3 class="column-title">More featured projects</h3>
+      <article class="project-card featured-project">
+        <div class="project-title"><h3>ReelStream — Short-Video App (Flutter)</h3><span class="project-links"><a href="https://github.com/Hossain-Altaf/Reel-Android-App" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a></span></div>
+        <ul><li>Developed a short-video mobile application with a vertical swipe feed, autoplay, and client-side video compression.</li><li>Implemented JWT authentication, real-time direct messaging with Socket.IO, and follow/unfollow functionality using a Node.js and MongoDB backend.</li><li>Users can create profiles, upload videos, and interact with other users.</li></ul>
+        <div class="tech-stack"><span>Flutter</span><span>Dart</span><span>Node.js</span><span>MongoDB</span><span>Socket.IO</span></div>
+      </article>
+      <article class="project-card featured-project">
+        <div class="project-title"><h3>Travel Assistant Android App</h3><span class="project-links"><a href="https://github.com/Hossain-Altaf/SWE-250-Android" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a></span></div>
+        <ul><li>Developed a travel assistant for Android users to plan trips, discover local attractions, and access real-time weather and transportation updates.</li><li>Integrated Firebase for user authentication and real-time data synchronization.</li><li>Added location features to help users explore places more easily.</li></ul>
+        <div class="tech-stack"><span>Flutter</span><span>Dart</span><span>Firebase</span></div>
+      </article>
+      <article class="project-card featured-project">
+        <div class="project-title"><h3>Student Hall Management System</h3><span class="project-links"><a href="https://github.com/Hossain-Altaf/Project350-Bijoy24hall_management_system_SUST-" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a></span></div>
+        <ul><li>Developed a web-based system for managing student hall operations, including room allocation, maintenance requests, and resident information.</li><li>Built the user interface with React and Tailwind CSS.</li><li>Integrated MongoDB to store and manage hall-related data.</li></ul>
+        <div class="tech-stack"><span>HTML</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>CSS</span></div>
+      </article>
+      <article class="project-card featured-project">
+        <div class="project-title"><h3>ShopEase — MERN E-commerce Platform</h3><span class="project-links"><a href="https://github.com/Hossain-Altaf/Ecommerce-Website/tree/main/ecommerce-app" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a></span></div>
+        <ul><li>Built a three-role e-commerce platform for customers, sellers, and administrators with role-based access control.</li><li>Implemented seller-scoped product management, Cloudinary media uploads, and a full dark-mode theme.</li></ul>
+        <div class="tech-stack"><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Cloudinary</span></div>
+      </article>
+      <div class="more-projects">
+        <a href="https://github.com/Hossain-Altaf/Project-Snake" target="_blank" rel="noopener noreferrer"><strong>Snake game (C++, SDL)</strong><span>GitHub ↗</span></a>
+        <a href="https://github.com/Hossain-Altaf/JAVA_Calculator" target="_blank" rel="noopener noreferrer"><strong>Calculator App (Java)</strong><span>GitHub ↗</span></a>
+        <a href="https://github.com/Hossain-Altaf/TIC-TAC-TOE" target="_blank" rel="noopener noreferrer"><strong>Tic-tac-toe game (JavaScript)</strong><span>GitHub ↗</span></a>
+        <a href="https://github.com/Hossain-Altaf/Weather-App" target="_blank" rel="noopener noreferrer"><strong>Weather App (JS)</strong><span>GitHub ↗</span></a>
+        <a href="https://github.com/Hossain-Altaf/English-Dictionary" target="_blank" rel="noopener noreferrer"><strong>English Dictionary</strong><span>GitHub ↗</span></a>
+        <a href="https://github.com/Hossain-Altaf/Project-Snake" target="_blank" rel="noopener noreferrer"><strong>Rock Paper Scissors</strong><span>GitHub ↗</span></a>
+        <a href="https://github.com/Hossain-Altaf/SWE-250-Android" target="_blank" rel="noopener noreferrer"><strong>Travel Assistant App</strong><span>GitHub ↗</span></a>
+        <a href="https://github.com/Hossain-Altaf/Stop-watch" target="_blank" rel="noopener noreferrer"><strong>Stopwatch</strong><span>GitHub ↗</span></a>
+      </div>
     </div>
-
-    <div class="project-card">
-      <h3>
-        <i class="fas fa-cloud-sun" style="color:#03A9F4; margin-right:8px;"></i>
-        Weather App
-      </h3>
-      <p>Simple weather app made using HTML, CSS and JS.</p>
-      <p><a href="https://github.com/Hossain-Altaf/Weather-App" target="_blank" style="text-decoration:none; color:#03A9F4;" class="project-link">more about this project →</a></p>
-    </div>
-
-    <div class="project-card">
-      <h3>
-        <i class="fas fa-stopwatch" style="color:#f44336; margin-right:8px;"></i>
-        Stop Watch
-      </h3>
-      <p>A stopwatch app built with JavaScript.</p>
-      <p><a href="https://github.com/Hossain-Altaf/Stop-watch" target="_blank" style="text-decoration:none; color:#f44336;" class="project-link">more about this project →</a></p>
-    </div>
-
-    <div class="project-card">
-      <h3>
-        <i class="fas fa-plane-departure" style="color:#FF5722; margin-right:8px;"></i>
-        Travel Assistant App
-      </h3>
-      <p>Android and web app made using Flutter.</p>
-      <p><a href="https://github.com/Hossain-Altaf/SWE-250-Android" target="_blank" style="text-decoration:none; color:#FF5722;" class="project-link">more about this project →</a></p>
-    </div>
-
-    <div class="project-card">
-      <h3>
-        <i class="fas fa-book" style="color:#795548; margin-right:8px;"></i>
-        English Dictionary
-      </h3>
-      <p>English dictionary page made with HTML, CSS, and JS.</p>
-      <p><a href="https://github.com/Hossain-Altaf/English-Dictionary" target="_blank" style="text-decoration:none; color:#795548;" class="project-link">more about this project →</a></p>
-    </div>
-
   </div>
 </section>
+
+<section id="competitive" class="competitive section-shell">
+  <div class="section-heading"><p class="eyebrow">PROBLEM SOLVING</p><h2>Competitive programming</h2><p><strong>Total solved: 800+ problems</strong> across various online judges.</p></div>
+  <div class="cp-grid"><a class="cp-card" href="https://codeforces.com/profile/Levi_Ackerman_13" target="_blank" rel="noopener noreferrer"><i class="fas fa-chart-simple"></i><strong>Codeforces</strong><b>Levi_Ackerman_13</b><span>max rating: 1178 · 500+ solved</span></a><a class="cp-card" href="https://leetcode.com/u/authred_ragnarson/" target="_blank" rel="noopener noreferrer"><i class="fas fa-code"></i><strong>LeetCode</strong><b>uthred_ragnarson</b><span>150+ problems solved</span></a><a class="cp-card" href="https://www.codechef.com/" target="_blank" rel="noopener noreferrer"><i class="fas fa-chess-pawn"></i><strong>CodeChef</strong><span>100+ problems solved</span></a></div>
+</section>
+
+<section id="research" class="research section-shell"><div class="research-mark"><i class="fas fa-flask"></i></div><div><p class="eyebrow">ACADEMIC RESEARCH</p><h2>Interpretable IoT Intrusion Detection Using Ensemble Learning and Genetic Feature Selection</h2><p class="research-meta">Submitted to the International Conference on Innovations in Science and Technology, 2026</p><p>Proposes an interpretable IoT intrusion-detection framework using genetic feature selection and ensemble learning. Achieves 98.67% accuracy on CICIoT2023 while detecting unknown attacks.</p></div></section>
 
 
 
@@ -427,19 +407,5 @@
       <p>  |     SWE Student @ SUST</p>
     </div>
   </footer>
-</body>
-</html>
-
-  <script>
-    // Smooth scrolling for anchor links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        document.querySelector(this.getAttribute('href')).scrollIntoView({
-          behavior: 'smooth'
-        });
-      });
-    });
-  </script>
 </body>
 </html>
