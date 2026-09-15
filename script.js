@@ -1,7 +1,7 @@
 const themeToggle = document.getElementById('theme-toggle');
 const savedTheme = localStorage.getItem('portfolio-theme');
 
-if (savedTheme === 'dark') {
+if (savedTheme !== 'light') {
   document.body.classList.add('dark-mode');
 }
 
