@@ -13,7 +13,7 @@
     <nav class="navbar container">
       <a class="logo" href="#home">Altaf <span>Hossain</span></a>
       <div class="nav-actions">
-        <ul class="nav-links">
+        <ul class="nav-links" id="primary-navigation">
           <li><a href="#home">Home</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#projects">Projects</a></li>
@@ -21,6 +21,9 @@
           <li><a href="#photography">Photography</a></li>
           <li><a href="#research">Research</a></li>
         </ul>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false">
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle dark mode">
           <i class="fas fa-moon"></i>
         </button>
@@ -132,19 +135,35 @@
       <div class="project-title"><h3>Social Media Platform</h3><span class="project-links"><a href="https://github.com/Hossain-Altaf/Social-Medial-App" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a><a href="https://social-app-drab-ten.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Live demo"><i class="fas fa-globe"></i> Live</a></span></div>
       <ul><li>Developed a full-stack social media platform supporting photo and short-video posts, comments, likes, and real-time messaging.</li><li>Implemented real-time communication with Socket.IO and centralized application state management with Redux Toolkit.</li><li>Deployed the frontend on Vercel and the backend on Render.</li></ul>
       <div class="tech-stack"><span>React</span><span>Node.js</span><span>Socket.IO</span><span>MongoDB</span></div>
-    </div>
+      <div class="project-screenshots">
+        <img src="Photos/project's_SS/social1.png" alt="Social Media Platform screenshot 1" loading="lazy">
+        <img src="Photos/project's_SS/social2.png" alt="Social Media Platform screenshot 2" loading="lazy">
+        <img src="Photos/project's_SS/social3.png" alt="Social Media Platform screenshot 3" loading="lazy">
+      </div>
+    </article>
 
     <article class="project-card featured-project">
       <div class="project-title"><h3>Job Searching Platform</h3><span class="project-links"><a href="https://github.com/Hossain-Altaf/JobSeek-A-Job-Searching-Platform" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a><a href="https://job-seek-beta.vercel.app/" target="_blank" rel="noopener noreferrer"><i class="fas fa-globe"></i> Live</a></span></div>
       <ul><li>Developed a job-searching platform that enables job seekers to find opportunities and employers to publish job listings.</li><li>Added a news-feed section where users can interact with each other, express feelings, react, and comment.</li><li>Implemented search and filtering to help users quickly identify relevant positions.</li></ul>
       <div class="tech-stack"><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span></div>
-    </div>
+      <div class="project-screenshots">
+        <!-- <img src="Photos/project's_SS/job1.png" alt="Job Searching Platform screenshot 1" loading="lazy"> -->
+        <img src="Photos/project's_SS/job2.png" alt="Job Searching Platform screenshot 2" loading="lazy">
+        <img src="Photos/project's_SS/job3.png" alt="Job Searching Platform screenshot 3" loading="lazy">
+        <img src="Photos/project's_SS/job4.png" alt="Job Searching Platform screenshot 4" loading="lazy">
+      </div>
+    </article>
 
     <article class="project-card featured-project">
       <div class="project-title"><h3>Cinematics — A Cinema Review Platform</h3><span class="project-links"><a href="https://github.com/Hossain-Altaf/Cinematics-MERN-stack-platform" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a><a href="https://cinematics-dusky.vercel.app/" target="_blank" rel="noopener noreferrer"><i class="fas fa-globe"></i> Live</a></span></div>
       <ul><li>Developed a cinema review platform with account creation, movie and series browsing, reviews, discussions, search, and filtering.</li><li>Designed MongoDB data models and implemented JWT-based authentication for secure user access.</li><li>Built administrative CRUD operations and deployed the application using Vercel and Render.</li></ul>
       <div class="tech-stack"><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>JWT</span></div>
-    </div>
+      <div class="project-screenshots">
+        <img src="Photos/project's_SS/cinema1.png" alt="Cinematics screenshot 1" loading="lazy">
+        <img src="Photos/project's_SS/cinema2.png" alt="Cinematics screenshot 2" loading="lazy">
+        <img src="Photos/project's_SS/cinema3.png" alt="Cinematics screenshot 3" loading="lazy">
+      </div>
+    </article>
 
     </div>
     <div class="project-column">
@@ -153,6 +172,19 @@
         <div class="project-title"><h3>ReelStream — Short-Video App (Flutter)</h3><span class="project-links"><a href="https://github.com/Hossain-Altaf/Reel-Android-App" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a></span></div>
         <ul><li>Developed a short-video mobile application with a vertical swipe feed, autoplay, and client-side video compression.</li><li>Implemented JWT authentication, real-time direct messaging with Socket.IO, and follow/unfollow functionality using a Node.js and MongoDB backend.</li><li>Users can create profiles, upload videos, and interact with other users.</li></ul>
         <div class="tech-stack"><span>Flutter</span><span>Dart</span><span>Node.js</span><span>MongoDB</span><span>Socket.IO</span></div>
+        <div class="project-screenshots">
+          <img src="Photos/project's_SS/reel1.png" alt="ReelStream screenshot 1" loading="lazy">
+          <img src="Photos/project's_SS/reel2.png" alt="ReelStream screenshot 2" loading="lazy">
+        </div>
+      </article>
+      <article class="project-card featured-project">
+        <div class="project-title"><h3>Betaar — Audio Streaming Platform</h3></div>
+        <ul><li>A platform for listeners to discover music and podcasts, with tools for artists to share audio.</li></ul>
+        <div class="project-screenshots">
+          <img src="Photos/project's_SS/audio1.png" alt="Betaar account registration screenshot" loading="lazy">
+          <img src="Photos/project's_SS/audio2.png" alt="Betaar music browsing screenshot" loading="lazy">
+          <img src="Photos/project's_SS/audio3.png" alt="Betaar podcast listening screenshot" loading="lazy">
+        </div>
       </article>
       <article class="project-card featured-project">
         <div class="project-title"><h3>Travel Assistant Android App</h3><span class="project-links"><a href="https://github.com/Hossain-Altaf/SWE-250-Android" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a></span></div>
